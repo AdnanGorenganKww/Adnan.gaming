@@ -1,0 +1,661 @@
+/* ==========================================================================
+   1. RESET & VARIABLES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-surface: #141414;
+    --bg-surface-elevated: #1e1e1e;
+    
+    /* Premium Gold Palette */
+    --gold-primary: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-dark: #aa8416;
+    --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8416 100%);
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #757575;
+    
+    /* Interface Colors */
+    --whatsapp-green: #25d366;
+    --whatsapp-hover: #20ba5a;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-blur: blur(12px);
+    
+    /* Effects & Transitions */
+    --shadow-elegant: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.2);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --radius-premium: 16px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Common Layout Utilities */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-center { text-align: center; }
+.accent-gold { color: var(--gold-primary); }
+
+.gradient-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ==========================================================================
+   2. LOADING SCREEN
+   ========================================================================== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+}
+
+.loading-title {
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.loading-bar-container {
+    width: 100%;
+    height: 4px;
+    background-color: var(--bg-surface-elevated);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.loading-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gold-gradient);
+    box-shadow: 0 0 10px var(--gold-primary);
+    transition: width 0.1s linear;
+}
+
+.loading-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    font-style: italic;
+    animation: pulseText 1.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   3. HERO SECTION (HOME)
+   ========================================================================== */
+.main-content {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.main-content.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.hero-section {
+    padding: 40px 0;
+    margin-bottom: 60px;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-brand {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    max-width: 550px;
+}
+
+/* Badge Emas Premium */
+.badge-gold {
+    display: inline-flex;
+    align-items: center;
+    background: var(--gold-gradient);
+    color: var(--bg-dark);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow-glow), 0 4px 15px rgba(212, 175, 55, 0.3);
+    margin-bottom: 40px;
+    animation: floatBadge 3s infinite ease-in-out;
+}
+
+.badge-icon {
+    margin-right: 8px;
+}
+
+/* Grid 4 Tombol Utama */
+.button-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 650px;
+}
+
+.btn-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-premium);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-elegant);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: transparent;
+    transition: var(--transition-smooth);
+}
+
+.btn-card-icon {
+    font-size: 1.8rem;
+    margin-right: 16px;
+    transition: var(--transition-smooth);
+}
+
+.btn-card-info h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    transition: var(--transition-smooth);
+}
+
+.btn-card-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* Hover & Active States Tombol Utama */
+.btn-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.btn-card:hover .btn-card-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.btn-card.active {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--gold-primary);
+    box-shadow: var(--shadow-glow), var(--shadow-elegant);
+}
+
+.btn-card.active::before {
+    background: var(--gold-gradient);
+}
+
+.btn-card.active .btn-card-info h3 {
+    color: var(--gold-primary);
+}
+
+/* Sisi Kanan: Wrapper Foto Hero */
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0) 70%);
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.7));
+}
+
+/* ==========================================================================
+   4. DYNAMIC CONTENT SECTIONS
+   ========================================================================== */
+.dynamic-sections-container {
+    margin-top: 20px;
+    position: relative;
+    min-height: 400px;
+}
+
+.dynamic-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.dynamic-section.active-section {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 32px;
+    line-height: 1.2;
+}
+
+/* Glassmorphism Global Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: calc(var(--radius-premium) * 1.5);
+    padding: 48px;
+    box-shadow: var(--shadow-elegant);
+}
+
+/* --- SECTION 1: Kenalan --- */
+.section-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.section-image img {
+    width: 100%;
+    border-radius: var(--radius-premium);
+    box-shadow: var(--shadow-elegant), 0 0 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.story-content p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+.witty-quote {
+    background: rgba(212, 175, 55, 0.05);
+    border-left: 4px solid var(--gold-primary);
+    padding: 16px 24px;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    border-radius: 0 var(--radius-premium) var(--radius-premium) 0;
+    font-style: italic;
+}
+
+/* --- SECTION 2: Kenapa Harus Mang Ule --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.feature-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-premium);
+    padding: 32px;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-elegant);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: var(--shadow-elegant), 0 10px 20px rgba(212, 175, 55, 0.05);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* --- SECTION 3: Chat Mang Ule --- */
+.message-box {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.chat-header-icon {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    display: inline-block;
+    animation: shakeIcon 4s infinite ease-in-out;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--whatsapp-green);
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--whatsapp-hover);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* --- SECTION 4: Jadi Gimana, Bos? (Penutup) --- */
+.closing-box {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.info-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 40px 0;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 32px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 1.8rem;
+    margin-right: 16px;
+    background: rgba(255,255,255,0.04);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.info-item h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.info-item p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.action-wrapper {
+    margin-top: 40px;
+}
+
+.btn-maps {
+    display: inline-flex;
+    align-items: center;
+    background: var(--gold-gradient);
+    color: var(--bg-dark);
+    text-decoration: none;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow-glow), 0 10px 25px rgba(212, 175, 55, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.btn-maps:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5), 0 0 25px rgba(212, 175, 55, 0.3);
+}
+
+.btn-icon {
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   5. KEYFRAMES ANIMATIONS
+   ========================================================================== */
+@keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes shakeIcon {
+    0%, 100%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(-8deg); }
+    20%, 40% { transform: rotate(8deg); }
+    50% { transform: rotate(0deg); }
+}
+
+/* Static CSS Fade In untuk inisiasi web */
+.animate-fade-in {
+    animation: fadeInSmooth 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-fade-in-delayed {
+    opacity: 0;
+    animation: fadeInSmooth 1s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards;
+}
+
+@keyframes fadeInSmooth {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 48px;
+    }
+    
+    .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .button-card-grid {
+        width: 100%;
+    }
+    
+    .hero-right {
+        order: -1; /* Foto naik ke atas pada tablet/mobile */
+    }
+    
+    .hero-img {
+        max-width: 300px;
+    }
+    
+    .section-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    
+    .section-image {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .info-details-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-brand {
+        font-size: 2.6rem;
+    }
+    
+    .button-card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .glass-card {
+        padding: 32px 20px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .btn-whatsapp, .btn-maps {
+        width: 100%;
+        justify-content: center;
+        padding: 16px 24px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-brand {
+        font-size: 2.1rem;
+    }
+    
+    .badge-gold {
+        font-size: 1rem;
+        padding: 8px 18px;
+    }
+    
+    .loading-title {
+        font-size: 1.8rem;
+    }
+}
